@@ -3,6 +3,12 @@
 We automatically release versions that only update dependencies.
 If the version you installed does not show up here, only the dependencies have been updated.
 
+- v0.6.0
+
+  - Remove support for Python 3.10 and 3.11
+  - Add support for Python 3.15
+  - Fix ruff version
+
 - v0.5.13
 
   - Move documentation from `README.md` into the documentation website. See [Issue 87](https://github.com/pycalendar/ics-query/issues/87).

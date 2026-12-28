@@ -38,7 +38,7 @@ modules.sort()
 for module in modules:
     try:
         cli_version += f"{module}: {get_version(module)}\n"
-    except ModuleNotFoundError:  # noqa: PERF203
+    except ModuleNotFoundError:
         cli_version += f"{module}: not installed\n"
 
 cli_version += f"""

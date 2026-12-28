@@ -19,10 +19,9 @@ from __future__ import annotations
 
 import datetime
 import re
-from typing import Union
 
 Date = tuple[int]
-DateAndDelta = Union[Date, datetime.timedelta]
+DateAndDelta = Date | datetime.timedelta
 
 
 class InvalidTimeFormat(ValueError):

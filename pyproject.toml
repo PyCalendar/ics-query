@@ -36,11 +36,10 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
     "Intended Audience :: Developers",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Operating System :: OS Independent",
     "Topic :: Office/Business :: Scheduling",
 ]
@@ -87,7 +86,7 @@ version-file = "ics_query/_version.py"
 allow-direct-references = true
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py312"
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -114,6 +113,8 @@ ignore = [
     "TD",      # TODO comments
     "TRY003",  # Avoid specifying long messages outside the exception class
     "T201",    # print found
+    "ICN001",  # `datetime` should be imported as `dt`
+    "CPY001",  # Missing copyright notice at top of file
 ]
 extend-safe-fixes = [
     "PT006", # Wrong type passed to first argument of @pytest.mark.parametrize; expected {expected_string}

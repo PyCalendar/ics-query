@@ -19,10 +19,13 @@ from __future__ import annotations
 
 import subprocess
 from pathlib import Path
-from typing import Callable, NamedTuple
+from typing import TYPE_CHECKING, NamedTuple
 
 import pytest
 from icalendar import Calendar
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 HERE = Path(__file__).parent
 IO_DIRECTORY = HERE / "runs"
