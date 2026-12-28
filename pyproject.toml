@@ -46,7 +46,7 @@ classifiers = [
 
 dependencies = [
     "icalendar==7.3.3",
-    "recurring-ical-events==3.8.2",
+    "recurring-ical-events==3.10.3",
     "click==8.5.1",
     "x-wr-timezone==2.0.1",
     "tzlocal==5.4.4",
