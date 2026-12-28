@@ -17,12 +17,12 @@
 
 from __future__ import annotations
 
-import datetime
 import re
+from datetime import timedelta
 from typing import Union
 
 Date = tuple[int]
-DateAndDelta = Union[Date, datetime.timedelta]
+DateAndDelta = Union[Date, timedelta]
 
 
 class InvalidTimeFormat(ValueError):
@@ -81,7 +81,7 @@ def to_time_and_delta(dt: str) -> DateAndDelta:
     kw = {k: int(v) for k, v in parsed_td.groupdict().items() if v is not None}
     if not kw:
         raise InvalidTimeFormat(dt)
-    return datetime.timedelta(**kw)
+    return timedelta(**kw)
 
 
 __all__ = ["Date", "DateAndDelta", "to_time", "to_time_and_delta"]
