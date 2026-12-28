@@ -3,7 +3,7 @@
 We automatically release versions that only update dependencies.
 If the version you installed does not show up here, only the dependencies have been updated.
 
-- v0.6.0
+- v0.5.35
 
   - Remove support for Python 3.10 and 3.11
   - Add support for Python 3.15
