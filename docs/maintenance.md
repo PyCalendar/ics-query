@@ -13,7 +13,7 @@ pip install -e .[test]
 To set up the pre-commit hooks:
 
 ```shell
-pip install pre-commit
+pipx install pre-commit
 pre-commit install
 ```
 

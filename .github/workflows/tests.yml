@@ -17,11 +17,10 @@ jobs:
         config:
         # also add to test-version
         # [Python version, tox env, OS]
-        - ["3.10",  "py310", "ubuntu-latest"]
-        - ["3.11",  "py311", "ubuntu-latest"]
         - ["3.12",  "py312", "ubuntu-latest"]
         - ["3.13",  "py313", "ubuntu-latest"]
         - ["3.14",  "py314", "ubuntu-latest"]
+        - ["3.15",  "py315", "ubuntu-latest"]
         # ruff should always run with the minimal version
         - ["3.10",  "ruff", "ubuntu-latest"]
         # - ["3.11",  "exe", "windows-latest"]
@@ -89,15 +88,14 @@ jobs:
       matrix:
         config:
         # [Python version, tox env, OS]
-        - ["3.10",  "py310", "ubuntu-latest"]
-        - ["3.11",  "py311", "ubuntu-latest"]
         - ["3.12",  "py312", "ubuntu-latest"]
         - ["3.13",  "py313", "ubuntu-latest"]
         - ["3.14",  "py314", "ubuntu-latest"]
+        - ["3.15",  "py315", "ubuntu-latest"]
         # ruff should always run with the minimal version
-        - ["3.10",  "ruff", "ubuntu-latest"]
-        - ["3.11",  "exe", "windows-latest"]
-        - ["3.11",  "exe", "ubuntu-latest"]
+        - ["3.12",  "ruff", "ubuntu-latest"]
+        - ["3.14",  "exe", "windows-latest"]
+        - ["3.14",  "exe", "ubuntu-latest"]
 
     runs-on: ${{ matrix.config[2] }}
     name: release-${{ matrix.config[1] }}

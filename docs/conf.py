@@ -1,8 +1,8 @@
-import datetime
+import datetime as dt
 import importlib.metadata
 
 project = "ics-query"
-this_year = datetime.date.today().year
+this_year = dt.date.today().year
 copyright = f"{this_year}, Nicco Kunzmann"
 release = version = importlib.metadata.version("ics-query")
 
