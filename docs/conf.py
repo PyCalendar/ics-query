@@ -1,11 +1,8 @@
-# ics-query
-# Copyright (C) 2024 Nicco Kunzmann
-
+import datetime
 import importlib.metadata
-from datetime import date
 
 project = "ics-query"
-this_year = date.today().year
+this_year = datetime.date.today().year
 copyright = f"{this_year}, Nicco Kunzmann"
 release = version = importlib.metadata.version("ics-query")
 

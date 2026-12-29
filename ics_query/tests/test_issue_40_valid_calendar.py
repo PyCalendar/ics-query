@@ -1,6 +1,3 @@
-# ics-query
-# Copyright (C) 2024 Nicco Kunzmann
-
 """We make sure that the result can be processed by another icalendar application.
 
 See https://github.com/niccokunzmann/ics-query/issues/40

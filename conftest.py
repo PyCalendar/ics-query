@@ -1,6 +1,3 @@
-# ics-query
-# Copyright (C) 2024 Nicco Kunzmann
-
 """Add options so they can be found by pytest.
 
 See https://stackoverflow.com/a/31526934/1320237

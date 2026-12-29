@@ -17,8 +17,8 @@
 
 from __future__ import annotations
 
+import datetime
 import zoneinfo
-from datetime import date, datetime, tzinfo
 from typing import TYPE_CHECKING
 
 import x_wr_timezone
@@ -41,18 +41,18 @@ class Query(CalendarQuery):
         )
         self.timezone = self.get_timezone(timezone)
 
-    def get_timezone(self, timezone: str) -> tzinfo | None:
+    def get_timezone(self, timezone: str) -> datetime.tzinfo | None:
         """Return the local time tz."""
         if timezone == "localtime":
             return get_localzone()
         return zoneinfo.ZoneInfo(timezone) if timezone else None
 
-    def with_timezone(self, dt: date | datetime):
+    def with_timezone(self, dt: datetime.date | datetime.datetime):
         """Add the timezone."""
         if self.timezone is None:
             return dt
-        if not isinstance(dt, datetime):
-            return datetime(
+        if not isinstance(dt, datetime.datetime):
+            return datetime.datetime(
                 year=dt.year, month=dt.month, day=dt.day, tzinfo=self.timezone
             )
         if dt.tzinfo is None:
@@ -61,8 +61,8 @@ class Query(CalendarQuery):
 
     def _occurrences_between(
         self,
-        start: date | datetime,
-        end: date | datetime,
+        start: datetime.date | datetime.datetime,
+        end: datetime.date | datetime.datetime,
     ) -> list[Occurrence]:
         """Override to adapt timezones."""
         result = []
