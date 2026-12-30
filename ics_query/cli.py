@@ -22,6 +22,7 @@ import os  # noqa: TC003
 import sys
 import typing as t
 import zoneinfo
+from itertools import islice
 
 import click
 from icalendar import Calendar, Component, Timezone
@@ -587,7 +588,18 @@ def first(calendar: JoinedCalendars, output: ComponentsResult):
 @cli.command()
 @arg_calendar
 @arg_output
-def all(calendar: JoinedCalendars, output: ComponentsResult):  # noqa: A001
+@click.option(
+    "--start",
+    type=click.IntRange(0, sys.maxsize),
+    default=0,
+    help="Skip the first N occurrences.",
+)
+@click.option(
+    "--count", type=click.IntRange(0, sys.maxsize), help="Return at most N occurrences."
+)
+def all(  # noqa: A001
+    calendar: JoinedCalendars, output: ComponentsResult, start: int, count: int | None
+):
     """Print all occurrences in a calendar.
 
     The result is ordered by the start of the occurrences.
@@ -602,11 +614,13 @@ def all(calendar: JoinedCalendars, output: ComponentsResult):  # noqa: A001
 
     Note that calendars can create hundreds of occurrences and especially
     contain endless repetitions. Use this with care as the output is
-    potentially enourmous. You can mitigate this by closing the OUTPUT
-    when you have enough e.g. with a head command.
+    potentially enormous. Use --count to bound the output. For example,
+    skip the first ten occurrences and print the next five:
+
+    ics-query all --start 10 --count 5 calendar.ics -
     """  # noqa: D301
     with output:
-        output.add_components(calendar.all())
+        output.add_components(islice(islice(calendar.all(), start, None), count))
 
 
 @cli.command()

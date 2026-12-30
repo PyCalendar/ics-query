@@ -76,3 +76,26 @@ def test_localtime_is_not_in_the_result_string(run):
         f"DTEND;TZID={get_localzone_name()}:201903" in result.output
         or "TZID=" not in result.output
     )
+
+
+def test_all_limits(run):
+    """Apply the offset before the limit, preserving the calendar wrapper."""
+
+    def events(*options):
+        result = run("all", "--as-calendar", *options, "three-events.ics")
+        assert result.exit_code == 0
+        return [event.to_ical() for event in result.calendar.events]
+
+    full = events()
+    assert len(full) == 3
+    assert events("--start", "1", "--count", "1") == full[1:2]
+    assert events("--start", "1") == full[1:]
+    assert events("--count", "0") == []
+    assert events("--count", "4") == full
+    assert events("--start", "4") == []
+
+
+def test_all_negative_limits(run):
+    """Reject negative offsets and counts."""
+    for flag in ("--start", "--count"):
+        assert run("all", flag, "-1", "three-events.ics").exit_code == 2
