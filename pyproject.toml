@@ -51,7 +51,7 @@ dependencies = [
     "x-wr-timezone==3.0.0",
     "tzlocal==5.4.5",
     "tzdata==2026.6",
-    "python-dateutil==2.9.0.post0",
+    "python-dateutil==4.0.0",
     "six==1.17.0",
 ]
 
